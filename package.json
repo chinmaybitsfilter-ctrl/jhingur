@@ -1,0 +1,11 @@
+{
+  "name": "jhingur",
+  "version": "1.0.0",
+  "description": "Text by sound: an acoustic mesh messenger that needs no internet",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node test/run.js"
+  }
+}

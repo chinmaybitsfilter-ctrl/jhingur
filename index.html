@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jhingur</title>
+<meta name="claude:search" content="Jhingur sends text messages between phones as cricket-like chirps, with no internet, SIM or Bluetooth. Each phone that hears a message sings it on, so it hops across a crowd. The page has a night field of draggable crickets that simulates the relay, a real send and listen tool, and an explanation of the sound modem. Also called an acoustic mesh, data over sound or offline messenger.">
+<meta name="description" content="Text by sound. Phones chirp messages to each other with no internet, SIM or Bluetooth.">
+<meta name="theme-color" content="#072018">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="hero">
+  <svg id="sky" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04150f"/><stop offset="1" stop-color="#17553f"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6a45"/><stop offset="1" stop-color="#0b3122"/></linearGradient></defs>
+    <path fill="url(#g1)" d="M0 0h1200v760H0z"/>
+    <g fill="#eff3cf"><path d="M716 34a46 46 0 1 0 34 62 40 40 0 0 1-34-62z"/><g id="stars"></g></g>
+    <path fill="#0f4733" d="M0 250c90-46 170-30 250-12 90-70 190-52 270-6 90-34 180-44 280 4 110-52 250-60 400 2v120H0z"/>
+    <path fill="#0a3424" d="M0 282c30-20 48-50 84-50s44 30 70 32c22-34 60-34 84-4 40-8 70 14 110 16h500c22-2 34-40 74-44s48 24 70 34c26-30 74-26 92 4 40-6 70 4 116 12v60H0z"/>
+    <path fill="url(#g2)" d="M0 296c300-26 820-28 1200 0v464H0z"/>
+    <g id="grass" fill="none" stroke-linecap="round"></g>
+  </svg>
+  <div class="in title"><div><h1>Jhingur</h1><p>Text by sound, with no internet, SIM or Bluetooth. Phones chirp like crickets, and each one that hears a message sings it on.</p></div><a class="go" href="#talk">Use it for real</a></div>
+  <div id="field" aria-label="Field of phones"></div>
+  <div id="deck"><div class="in">
+    <div class="line"><input type="text" id="dtext" maxlength="60" aria-label="Demo message" value="Bridge is out. Need water."><button class="go" id="dsend">Sing it</button></div>
+    <div class="line"><p id="news" role="status"></p>
+      <div class="seg" id="noise" role="group" aria-label="Background noise"><button data-v="27" aria-pressed="true">Quiet</button><button data-v="20" aria-pressed="false">Rain</button><button data-v="14" aria-pressed="false">Generator</button></div>
+      <div class="seg" id="speed" role="group" aria-label="Playback"><button data-v="1" aria-pressed="true">With sound</button><button data-v="5" aria-pressed="false">Fast, silent</button></div></div>
+  </div></div>
+</header>
+<main>
+<section id="talk"><div class="in">
+  <div class="top"><div><h2>Send and listen</h2><p>Open this page on two or more phones, turn the volume up, and press Start listening on each.</p></div><button id="ear" aria-pressed="false"><i></i><span>Start listening</span></button></div>
+  <div class="tape"><canvas id="score" aria-label="Your message drawn as notes"></canvas><p><span>Your message as notes</span><span id="len"></span></p>
+    <div id="hear" hidden><canvas id="fall" aria-label="Live sound from the microphone"></canvas><p><span>What the microphone hears</span><span id="lvl"></span></p></div></div>
+  <div class="two">
+    <form id="form">
+      <div class="seg" id="kinds" role="group" aria-label="Type of message"><button type="button" data-v="0" aria-pressed="true">Note</button><button type="button" data-v="1" aria-pressed="false">Need help</button><button type="button" data-v="2" aria-pressed="false">I’m safe</button></div>
+      <label><span>Message</span><textarea id="text" placeholder="Who, where, what you need"></textarea></label>
+      <div class="quick" id="quick"></div>
+      <label><span>Your name</span><input type="text" id="name" maxlength="16" autocomplete="off" placeholder="Shown to everyone in earshot"></label>
+      <label class="tick"><input type="checkbox" id="relay" checked>Sing on messages I hear from others</label>
+      <div class="line2"><button class="go" id="send">Sing it</button><button type="button" id="quiet" disabled>Stop</button><label class="file">Read a recording<input type="file" id="file" accept="audio/*,video/*" aria-label="Read a recording"></label></div>
+      <p id="state" role="status"></p>
+    </form>
+    <div><div style="display:flex;justify-content:space-between;align-items:center"><h3>Messages</h3><button id="wipe">Clear</button></div><ul id="log"></ul></div>
+  </div>
+</div></section>
+<section id="how"><div class="in"><h2>How a chirp carries text</h2>
+  <ol>
+    <li><h3>A call</h3><p>Each message opens with a sweep up and back down. A matched filter finds that shape even when the noise is louder than the sweep.</p></li>
+    <li><h3>One chirp, one byte</h3><p>A chirp is two notes at once for 64 milliseconds. Each note is one of 16, so a chirp carries 8 bits.</p></li>
+    <li><h3>Hopping past echoes</h3><p>Chirps rotate through three pitch bands. The echo of one is still fading while the next plays somewhere else.</p></li>
+    <li><h3>Repair</h3><p>About a third of each message is Reed-Solomon spare parts. They rebuild chirps lost to a cough or a car horn, and a checksum rejects anything still wrong.</p></li>
+    <li><h3>Singing on</h3><p>A phone that hears something new waits for silence, then repeats it, up to five hops. If it hears the neighbours do it twice first, it stays quiet.</p></li>
+    <li><h3>Knowing it worked</h3><p>When your own message comes back with a higher hop count, someone has passed it on. If that never happens, your phone tries again.</p></li>
+  </ol>
+  <div class="limits"><h3>Limits</h3><p>Messages are public. Anyone in earshot with this page can read them, and names are not verified.</p><p>It is slow, at about 8 characters a second after repairs, and the page must stay open on screen.</p><p>The field above runs the real modem through simulated air, so its distances are illustrative. If you can reach an emergency number, call it first.</p></div>
+</div></section>
+</main>
+<footer><div class="in">झींगुर is Hindi for cricket. Built with Claude by students at BITS Pilani, Pilani campus.</div></footer>
+<script src="js/modem.js"></script><script src="js/mesh.js"></script><script src="js/air.js"></script>
+<script src="js/field.js"></script><script src="js/talk.js"></script>
+</body>
+</html>

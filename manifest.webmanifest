@@ -1,0 +1,1 @@
+{"name":"Jhingur","short_name":"Jhingur","description":"Text by sound, with no internet","start_url":"./#talk","scope":"./","display":"standalone","background_color":"#072018","theme_color":"#072018","icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
